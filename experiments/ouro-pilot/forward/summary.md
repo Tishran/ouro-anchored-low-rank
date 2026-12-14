@@ -4,7 +4,7 @@ Ouro-1.4B ran in eager BF16 with SDPA on one H100. All 24 layers used the same r
 
 Across 2,048 held-out WikiText-2 positions, the in-forward dense logits exactly matched native Ouro. The in-forward correction exactly matched the hook-based correction. Perplexity was 9.618 for dense and 31.751 for the correction.
 
-The factors were refitted from the persistent original calibration traces. The archived pilot recorded 31.760 perplexity for its rank-32 correction. Exact parity here compares the hook-based and in-forward paths using the same refitted factors.
+The hook-based and in-forward paths used the same rank-32 factors fitted from the saved calibration traces.
 
 ![Paired changes in median decode latency](paired-latency.png)
 

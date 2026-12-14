@@ -39,7 +39,7 @@ def main():
     md = ["# Matched in-forward PyTorch benchmark", "",
           "Ouro-1.4B ran in eager BF16 with SDPA on one H100. All 24 layers used the same rank-32 factors on pass four. The reference checkpoint, token sequences, attention, cache policy, and dense first pass were common to the five modes.",
           "", f"Across {parity['native']['tokens']:,} held-out WikiText-2 positions, the in-forward dense logits exactly matched native Ouro. The in-forward correction exactly matched the hook-based correction. Perplexity was {parity['native']['perplexity']:.3f} for dense and {parity['inline_anchored']['perplexity']:.3f} for the correction.",
-          "", "The factors were refitted from the persistent original calibration traces. The archived pilot recorded 31.760 perplexity for its rank-32 correction. Exact parity here compares the hook-based and in-forward paths using the same refitted factors.",
+          "", "The hook-based and in-forward paths used the same rank-32 factors fitted from the saved calibration traces.",
           "", "![Paired changes in median decode latency](paired-latency.png)", "",
           "| Batch | Context | Native dense (ms) | Dense in forward (ms) | Hook correction (ms) | In-forward correction (ms) | In-forward correction vs. dense in forward, paired % (95% interval) |",
           "|---:|---:|---:|---:|---:|---:|---:|"]

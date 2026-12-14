@@ -1,0 +1,32 @@
+{
+  "native": {
+    "tokens": 2048,
+    "max_abs": 0.0,
+    "nll_sum": 4635.949162551477,
+    "perplexity": 9.618103001364144
+  },
+  "hook_dense": {
+    "tokens": 2048,
+    "max_abs": 0.0,
+    "nll_sum": 4635.949162551477,
+    "perplexity": 9.618103001364144
+  },
+  "inline_dense": {
+    "tokens": 2048,
+    "max_abs": 0.0,
+    "nll_sum": 4635.949162551477,
+    "perplexity": 9.618103001364144
+  },
+  "hook_anchored": {
+    "tokens": 2048,
+    "max_abs": 0.0,
+    "nll_sum": 7081.818643880935,
+    "perplexity": 31.75084247738625
+  },
+  "inline_anchored": {
+    "tokens": 2048,
+    "max_abs": 0.0,
+    "nll_sum": 7081.818643880935,
+    "perplexity": 31.75084247738625
+  }
+}

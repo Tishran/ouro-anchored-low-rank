@@ -4,6 +4,14 @@ The experiment compares dense gate/up projections, anchor-only reuse, direct low
 
 The default fit minimizes squared gate/up projection error with the same objective for direct inputs and first-pass-relative deltas. It uses uncentered FP32 moments and a shared basis per physical layer across passes 2–4. A PCA fit is available as a diagnostic. The fit reports the effective rank when the calibration support is smaller than the requested rank. Projection metrics replay held-out dense states in FP32, while rollout metrics measure error propagation through separately updated caches using the deployment dtype.
 
+## Recorded results
+
+The original pilot and its replication gave the same pass-four held-out perplexities. Dense Ouro scored **9.62**, anchor-only reuse scored **18.00**, and the best anchored correction scored **31.76**. Lower is better. The replication measured **3.0–4.4% higher** decode latency for the hook-based anchored implementation across the tested ranks and workloads.
+
+- [Pilot and method-note summary](experiments/ouro-pilot/summary.md), [held-out perplexity and logit metrics](experiments/ouro-pilot/pilot/test-pass4.csv), and [held-out rank–error plot](experiments/ouro-pilot/pilot/rank-error-test.png).
+- [Subspace fitting comparisons](experiments/ouro-pilot/method/site-medians.csv), [solver comparison plot](experiments/ouro-pilot/method/projection-methods.png), and [four-, five-, and six-pass perplexity](experiments/ouro-pilot/method/depth-summary.csv).
+- [Matched in-forward PyTorch benchmark and timing plot](experiments/ouro-pilot/forward/summary.md).
+
 ## Run the experiment
 
 ```bash
@@ -48,4 +56,11 @@ export OURO_RUNS="$PWD/runs"
 bash run_replication.sh results/pilot
 bash run_method.sh results/pilot
 python3 summarize_method.py results/pilot
+```
+
+The matched forward timing study reads factors fitted from the same calibration traces and compares the native, hook-based and in-forward paths. From the repository root, set `RUN` to a completed pilot run, then use a fresh output directory.
+
+```bash
+python3 forward_benchmark.py --data /tmp/ouro-anchored-low-rank/data --run "$RUN" --fit-name weighted --out results/forward
+python3 plot_forward.py results/forward
 ```
